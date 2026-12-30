@@ -70,7 +70,10 @@
                 <a class="btn btn-ghost" href="#program">How it works</a>
               </div>
               <p class="hero-note">
-                <svg width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="13" cy="13" r="11.5" stroke-width="1.5"></circle><path d="M8 13.2l3.4 3.4L18 10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <span class="note-seal" aria-hidden="true">
+                  <svg viewBox="-24 -24 48 48" fill="none"><circle r="24" fill="#2A5440"></circle><path d="M-10 .5L-3 7.5 10.5-6.5" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <span class="note-lottie"></span>
+                </span>
                 Approved LA GATOR Vendor
               </p>
             </div>

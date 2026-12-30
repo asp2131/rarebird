@@ -98,6 +98,31 @@ export function initAnimations(scope) {
       if (loaderSplit) splits.push(loaderSplit);
       if (heroSplit) splits.push(heroSplit);
 
+      /* Lottie seal on the LA GATOR tag; the static icon stays if this never loads */
+      const seal = scope.querySelector(".note-seal");
+      const playSeal = async () => {
+        try {
+          const [{ default: lottie }, { default: animationData }] = await Promise.all([
+            import("lottie-web/build/player/lottie_light"),
+            import("./badge-lottie.json"),
+          ]);
+          if (destroyed || !seal || seal.classList.contains("playing")) return;
+          const anim = lottie.loadAnimation({
+            container: seal.querySelector(".note-lottie"),
+            renderer: "svg",
+            loop: 2, // plays 3 times (under 5s), then rests
+            animationData,
+          });
+          seal.classList.add("playing");
+          addCleanup(() => {
+            anim.destroy();
+            seal.classList.remove("playing");
+          });
+        } catch (err) {
+          console.warn("Badge animation unavailable", err);
+        }
+      };
+
       const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
       if (loaderSplit) {
         intro.from(loaderSplit.chars, { yPercent: 110, duration: 0.7, stagger: 0.035 }, 0.1);
@@ -119,6 +144,7 @@ export function initAnimations(scope) {
       intro
         .from(".hero .eyebrow", { clipPath: "inset(0% 100% 0% 0%)", duration: 0.8 }, "-=0.8")
         .from([".hero-sub", ".hero-ctas", ".hero-note"], { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.12 }, "-=0.6")
+        .add(() => { playSeal(); }, "-=0.2")
         .from(
           ".hero .arch-clip",
           { clipPath: "inset(100% 0% 0% 0% round 999px 999px 28px 28px)", duration: 1.1, ease: "power3.inOut" },
