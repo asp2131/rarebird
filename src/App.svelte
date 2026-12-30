@@ -75,7 +75,9 @@
               </p>
             </div>
             <div class="hero-visual">
-              <div class="shape shape-circle" data-speed="0.88"></div>
+              <p class="shape shape-circle">
+                <span>Approved</span> <strong>LA GATOR</strong> <span>Vendor</span>
+              </p>
               <div class="shape shape-half" data-speed="0.92"></div>
               <div class="arch-wrap">
                 <div class="arch-clip">
