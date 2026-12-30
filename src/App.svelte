@@ -12,6 +12,20 @@
     }
   });
 
+  // Opens the visitor's mail app with a pre-filled draft; they press send there.
+  function prepareEmail(event) {
+    const f = Object.fromEntries(new FormData(event.currentTarget));
+    const subject = `Website inquiry from ${f.name}`;
+    const body = [
+      `Name: ${f.name}`,
+      `Email: ${f.email}`,
+      `School or organization: ${f.school}`,
+      '',
+      f.message,
+    ].join('\n').replace(/\r?\n/g, '\r\n');
+    window.location.href = `mailto:info@rarebirdlearn.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
   onDestroy(() => {
     if (cleanupAnimations) cleanupAnimations();
   });
@@ -55,6 +69,10 @@
                 <a class="btn btn-primary" href="#contact">Partner with your school <span class="arrow">&rarr;</span></a>
                 <a class="btn btn-ghost" href="#program">How it works</a>
               </div>
+              <p class="hero-note">
+                <svg width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="13" cy="13" r="11.5" stroke-width="1.5"></circle><path d="M8 13.2l3.4 3.4L18 10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                Approved LA GATOR Vendor
+              </p>
             </div>
             <div class="hero-visual">
               <div class="shape shape-circle" data-speed="0.88"></div>
@@ -217,22 +235,22 @@
               <p data-reveal>Whether you lead a school, love a child, or want to support the work — we'd love to hear from you.</p>
               <a class="contact-email" href="mailto:info@rarebirdlearn.com" data-reveal>info@rarebirdlearn.com</a>
             </div>
-            <form class="contact-form" data-reveal on:submit|preventDefault>
+            <form class="contact-form" data-reveal on:submit|preventDefault={prepareEmail}>
               <div class="field">
                 <label for="cf-name">Name</label>
-                <input id="cf-name" type="text" placeholder="Your name" />
+                <input id="cf-name" name="name" type="text" required placeholder="Your name" />
               </div>
               <div class="field">
                 <label for="cf-email">Email</label>
-                <input id="cf-email" type="email" placeholder="you@school.org" />
+                <input id="cf-email" name="email" type="email" required placeholder="you@school.org" />
               </div>
               <div class="field full">
                 <label for="cf-school">School or organization</label>
-                <input id="cf-school" type="text" placeholder="Where do you work or learn?" />
+                <input id="cf-school" name="school" type="text" placeholder="Where do you work or learn?" />
               </div>
               <div class="field full">
                 <label for="cf-message">Message</label>
-                <textarea id="cf-message" rows="4" placeholder="Tell us a little about your school or your child."></textarea>
+                <textarea id="cf-message" name="message" rows="4" required placeholder="Tell us a little about your school or your child."></textarea>
               </div>
               <button class="btn btn-primary" type="submit">Send message <span class="arrow">&rarr;</span></button>
             </form>
@@ -254,6 +272,7 @@
           </div>
           <div class="footer-bottom">
             <span>&copy; 2026 Rare Bird</span>
+            <span>Approved LA GATOR Vendor</span>
             <span>New Orleans, Louisiana</span>
           </div>
         </div>

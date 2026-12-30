@@ -226,6 +226,13 @@ section { scroll-margin-top: 96px; }
   max-width: 52ch;
 }
 .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--green-deep);
+}
 
 .hero-visual {
   position: relative;
@@ -758,6 +765,7 @@ body.steps-h .steps-progress { display: block; }
   .story-grid,
   .contact-inner { grid-template-columns: 1fr; }
   .hero { padding-top: 130px; min-height: 0; }
+  .shape-circle { top: 48px; } /* keep clear of .hero-note */
   .steps, .team-row { grid-template-columns: 1fr; }
   .story-collage { min-height: 0; height: 520px; }
   .site-nav a:not(.btn) { display: none; }

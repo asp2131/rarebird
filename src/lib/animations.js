@@ -118,7 +118,7 @@ export function initAnimations(scope) {
       }
       intro
         .from(".hero .eyebrow", { clipPath: "inset(0% 100% 0% 0%)", duration: 0.8 }, "-=0.8")
-        .from([".hero-sub", ".hero-ctas"], { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.12 }, "-=0.6")
+        .from([".hero-sub", ".hero-ctas", ".hero-note"], { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.12 }, "-=0.6")
         .from(
           ".hero .arch-clip",
           { clipPath: "inset(100% 0% 0% 0% round 999px 999px 28px 28px)", duration: 1.1, ease: "power3.inOut" },
